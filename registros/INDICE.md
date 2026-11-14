@@ -8,3 +8,4 @@
 Formatos de las bitácoras: `aplicadas.jsonl` (un JSON por release, incluidos los revertidos) y
 `cambios_locales.jsonl` (todo lo que se modifica fuera del repo). Ver
 `opencode/skills/sinagersat-release/SKILL.md`, sección "Registro obligatorio".
+| 2026-11-14 | limpieza de datos operativos (quedan solo catálogos + geografía + censo + SINB) | **OK** 26/26 aserciones · 14 161 filas y 429 usuarios fuera · respaldo `backups/limpieza_20261114_132045.dump` | `limpieza_20261114.md` |
