@@ -1,0 +1,19 @@
+# --- binarios que NO van al historial ---
+# Modelo ONNX de embeddings (241 MB): se copia, no se versiona.
+# Para restaurarlo en un servidor nuevo ver ESCALADO.md §4.
+datos/
+
+# --- volátiles ---
+logs/*.log
+logs/*.log.*
+backups/
+entradas/
+*.bak
+*.bak.*
+__pycache__/
+*.pyc
+.DS_Store
+
+# --- se mantienen los directorios vacíos ---
+!dump/.gitkeep
+!backups/.gitkeep

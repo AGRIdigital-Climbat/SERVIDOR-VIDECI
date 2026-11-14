@@ -1,0 +1,14 @@
+{
+  "token": "9773f8f0",
+  "origen_creacion": "POST /api/v1/edan/localidades (HTTP 201) con JWT de 7051296 — dato de prueba del agente OpenCode",
+  "creado_el": "2026-11-14T12:29:00-04:00",
+  "usuario_api": "7051296",
+  "edan_localidades": {
+    "ids": [343714, 343715],
+    "prefijo": "PRUEBA-OPENCODE-9773f8f0",
+    "endpoint_lista": "/api/v1/edan/localidades/mis-reportes?limit=200",
+    "limpieza": "DELETE /api/v1/edan/localidades/343714 y DELETE /api/v1/edan/localidades/343715"
+  },
+  "motoria": { "documento_id": null, "tipo_id": null, "frase": null },
+  "repositorio": { "id_documento": null }
+}

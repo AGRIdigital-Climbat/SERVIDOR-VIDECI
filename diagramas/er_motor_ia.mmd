@@ -1,0 +1,34 @@
+erDiagram
+  motor_ia__chunks {
+    integer id PK
+    integer documento_id FK
+  }
+  motor_ia__documentos {
+    integer id PK
+    integer tipo_id FK
+  }
+  motor_ia__grupo_documentos {
+    integer id PK
+  }
+  motor_ia__grupo_documentos_items {
+    integer grupo_id PK
+    integer documento_id PK
+  }
+  motor_ia__proveedores_llm {
+    integer id PK
+  }
+  motor_ia__tipos_documento {
+    integer id PK
+  }
+  motor_ia__uso_embeddings {
+    integer id PK
+  }
+  motor_ia__uso_llm {
+    integer id PK
+    integer proveedor_id FK
+  }
+  motor_ia__chunks }o--|| motor_ia__documentos : "documento_id"
+  motor_ia__documentos }o--|| motor_ia__tipos_documento : "tipo_id"
+  motor_ia__grupo_documentos_items }o--|| motor_ia__documentos : "documento_id"
+  motor_ia__grupo_documentos_items }o--|| motor_ia__grupo_documentos : "grupo_id"
+  motor_ia__uso_llm }o--|| motor_ia__proveedores_llm : "proveedor_id"

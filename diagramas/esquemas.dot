@@ -1,0 +1,39 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.8, ranksep=1.2, pad=0.4,
+         label="db_sinagersat — relaciones entre esquemas", labelloc=t, fontsize=22, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, fontcolor="white", penwidth=0];
+  edge [fontname="Helvetica", fontsize=9, color="#78909c"];
+  "edan" [label="edan\n28 tablas", fillcolor="#c62828"];
+  "motor_ia" [label="motor_ia\n8 tablas", fillcolor="#00695c"];
+  "public" [label="public\n1 tablas", fillcolor="#546e7a"];
+  "rea" [label="rea\n4 tablas", fillcolor="#ad1457"];
+  "repositorio" [label="repositorio\n2 tablas", fillcolor="#4e342e"];
+  "rida" [label="rida\n58 tablas", fillcolor="#ef6c00"];
+  "shared" [label="shared\n7 tablas", fillcolor="#2e7d32"];
+  "sinb" [label="sinb\n28 tablas", fillcolor="#0277bd"];
+  "usuarios" [label="usuarios\n7 tablas", fillcolor="#6a1b9a"];
+  "edan" -> "edan" [label="42 FK", style=dashed];
+  "edan" -> "shared" [label="6 FK"];
+  "edan" -> "usuarios" [label="7 FK"];
+  "motor_ia" -> "motor_ia" [label="5 FK", style=dashed];
+  "rea" -> "edan" [label="2 FK"];
+  "rea" -> "rea" [label="3 FK", style=dashed];
+  "rea" -> "shared" [label="3 FK"];
+  "rea" -> "usuarios" [label="1 FK"];
+  "repositorio" -> "edan" [label="1 FK"];
+  "repositorio" -> "repositorio" [label="1 FK", style=dashed];
+  "repositorio" -> "rida" [label="1 FK"];
+  "repositorio" -> "shared" [label="3 FK"];
+  "repositorio" -> "usuarios" [label="1 FK"];
+  "rida" -> "edan" [label="4 FK"];
+  "rida" -> "repositorio" [label="4 FK"];
+  "rida" -> "rida" [label="76 FK", style=dashed];
+  "rida" -> "shared" [label="7 FK"];
+  "rida" -> "usuarios" [label="23 FK"];
+  "shared" -> "shared" [label="2 FK", style=dashed];
+  "sinb" -> "shared" [label="12 FK"];
+  "sinb" -> "sinb" [label="30 FK", style=dashed];
+  "sinb" -> "usuarios" [label="9 FK"];
+  "usuarios" -> "shared" [label="6 FK"];
+  "usuarios" -> "usuarios" [label="4 FK", style=dashed];
+}

@@ -1,0 +1,26 @@
+erDiagram
+  shared__comunidades {
+    text codigo_ine PK
+    integer id_municipio FK
+  }
+  shared__cultivo {
+    integer id PK
+  }
+  shared__departamento {
+    integer id PK
+  }
+  shared__manzanos {
+    text codigo_ine PK
+    integer id_municipio FK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  shared__pecuario {
+    integer id PK
+  }
+  shared__provincia {
+    integer id PK
+  }
+  shared__comunidades }o--|| shared__municipio : "id_municipio"
+  shared__manzanos }o--|| shared__municipio : "id_municipio"

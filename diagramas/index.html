@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagramas — db_sinagersat</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background:#f5f7fa; color:#1f2933; }
+  header { background:#1f4e79; color:#fff; padding:14px 20px; }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  header p { margin:4px 0 0; font-size:13px; opacity:.85; }
+  .bar { display:flex; gap:12px; align-items:center; padding:12px 20px;
+          background:#fff; border-bottom:1px solid #dbe3ea; position:sticky; top:0; z-index:5; }
+  select { padding:8px 10px; font-size:14px; border:1px solid #b8c4cf; border-radius:6px; background:#fff; }
+  .hint { font-size:12px; color:#5b6b7a; }
+  main { padding:16px 20px 60px; overflow:auto; }
+  .panel { background:#fff; border:1px solid #dbe3ea; border-radius:10px; padding:16px; }
+  h2 { margin:0 0 12px; font-size:16px; }
+  .muted { color:#6b7c8c; font-weight:400; font-size:13px; }
+  .mermaid { margin:0; overflow:auto; text-align:center; }
+  .mermaid svg { max-width:none !important; height:auto; }
+  code { background:#eef2f6; padding:1px 5px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Diagramas de base de datos — db_sinagersat</h1>
+  <p>9 esquemas · 143 tablas · 253 claves foráneas · generado desde PostgreSQL 16</p>
+</header>
+<div class="bar">
+  <label for="sel"><strong>Esquema:</strong></label>
+  <select id="sel"><option value="edan">edan (28)</option>
+<option value="motor_ia">motor_ia (8)</option>
+<option value="public">public (1)</option>
+<option value="rea">rea (4)</option>
+<option value="repositorio">repositorio (2)</option>
+<option value="rida">rida (58)</option>
+<option value="shared">shared (7)</option>
+<option value="sinb">sinb (28)</option>
+<option value="usuarios">usuarios (7)</option></select>
+  <span class="hint">Rueda del ratón = zoom · arrastra para mover</span>
+</div>
+<main>
+  <section class="panel" id="panel-edan" hidden>
+<h2>edan <span class="muted">— 28 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  edan__aprobaciones_edan {
+    bigint id_aprobacion PK
+    bigint id_edan FK
+    integer id_usuario_ultima_accion FK
+    integer id_usuario_aprobacion FK
+    integer id_usuario_devolucion FK
+  }
+  edan__dispositivo_sync {
+    uuid id_dispositivo PK
+  }
+  edan__edan {
+    bigint id_edan PK
+    integer id_provincia FK
+    integer id_tipo_evento FK
+    integer id_estado FK
+    integer id_usuario_alcalde FK
+    integer id_usuario_ugr FK
+    bigint id_importacion FK
+  }
+  edan__edan_importacion_log {
+    bigint id_importacion PK
+    integer id_usuario FK
+  }
+  edan__edan_localidades {
+    integer id_edan_localidad PK
+    bigint id_edan FK
+    integer id_tipo_localidad FK
+    integer id_edan_localidad_estado FK
+    integer id_tipo_evento FK
+    integer id_departamento FK
+    integer id_provincia FK
+    integer id_municipio FK
+    integer id_usuario FK
+    bigint id_importacion FK
+    uuid uuid_edan FK
+  }
+  edan__edan_localidades_danos_agricultura {
+    integer id_dano_agricultura PK
+    bigint id_edan_localidad FK
+    integer id_cultivo FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_danos_infra_publica {
+    integer id_dano_infra PK
+    bigint id_edan_localidad FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_danos_pecuario {
+    integer id_dano_pecuario PK
+    bigint id_edan_localidad FK
+    integer id_especie FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_danos_viales {
+    integer id_dano_vial PK
+    bigint id_edan_localidad FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_danos_vivienda {
+    integer id_dano_vivienda PK
+    bigint id_edan_localidad FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_estado {
+    integer id_edan_localidad_estado PK
+  }
+  edan__edan_localidades_impacto_poblacion {
+    bigint id_edan_localidad FK
+    integer id_impacto_poblacion PK
+    integer id_grupo_etario FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_infra_productiva {
+    integer id_infra_productiva PK
+    bigint id_edan_localidad FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_necesidades_humanitarias {
+    bigint id_edan_localidad PK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_primera_respuesta {
+    bigint id_edan_localidad PK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_proteccion {
+    bigint id_edan_localidad FK
+    integer id_grupo_vulnerable PK
+    integer id_grupo_vulnerable_catalogo FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_salud_establecimientos {
+    integer id_establecimiento_salud PK
+    bigint id_edan_localidad FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_salud_necesidades {
+    bigint id_edan_localidad PK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_servicios_basicos {
+    integer id_servicio_basico PK
+    bigint id_edan_localidad FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_unidades_educativas {
+    integer id_unidad_educativa PK
+    bigint id_edan_localidad FK
+    uuid uuid_edan_localidad FK
+  }
+  edan__edan_localidades_viviendas {
+    bigint id_vivienda PK
+    bigint id_dano_vivienda FK
+  }
+  edan__estado_edan {
+    integer id_estado PK
+  }
+  edan__fotografias {
+    bigint id_fotografia PK
+    bigint id_edan_localidad FK
+  }
+  edan__grupo_etario {
+    integer id_grupo_etario PK
+  }
+  edan__grupo_vulnerable {
+    integer id_grupo_vulnerable PK
+  }
+  edan__registro_borrado {
+    uuid id PK
+  }
+  edan__tipo_evento {
+    integer id_tipo_evento PK
+  }
+  edan__tipo_localidad {
+    integer id_tipo_localidad PK
+  }
+  shared__cultivo {
+    integer id PK
+  }
+  shared__departamento {
+    integer id PK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  shared__pecuario {
+    integer id PK
+  }
+  shared__provincia {
+    integer id PK
+  }
+  usuarios__usuario {
+    integer id_usuario PK
+  }
+  edan__aprobaciones_edan }o--|| edan__edan : "id_edan"
+  edan__aprobaciones_edan }o--|| usuarios__usuario : "id_usuario_devolucion"
+  edan__aprobaciones_edan }o--|| usuarios__usuario : "id_usuario_aprobacion"
+  edan__aprobaciones_edan }o--|| usuarios__usuario : "id_usuario_ultima_accion"
+  edan__edan }o--|| edan__edan_importacion_log : "id_importacion"
+  edan__edan }o--|| edan__estado_edan : "id_estado"
+  edan__edan }o--|| edan__tipo_evento : "id_tipo_evento"
+  edan__edan }o--|| shared__provincia : "id_provincia"
+  edan__edan }o--|| usuarios__usuario : "id_usuario_ugr"
+  edan__edan }o--|| usuarios__usuario : "id_usuario_alcalde"
+  edan__edan_importacion_log }o--|| usuarios__usuario : "id_usuario"
+  edan__edan_localidades }o--|| edan__edan : "id_edan"
+  edan__edan_localidades }o--|| edan__edan : "uuid_edan"
+  edan__edan_localidades }o--|| edan__edan_importacion_log : "id_importacion"
+  edan__edan_localidades }o--|| edan__edan_localidades_estado : "id_edan_localidad_estado"
+  edan__edan_localidades }o--|| edan__tipo_evento : "id_tipo_evento"
+  edan__edan_localidades }o--|| edan__tipo_localidad : "id_tipo_localidad"
+  edan__edan_localidades }o--|| shared__departamento : "id_departamento"
+  edan__edan_localidades }o--|| shared__municipio : "id_municipio"
+  edan__edan_localidades }o--|| shared__provincia : "id_provincia"
+  edan__edan_localidades }o--|| usuarios__usuario : "id_usuario"
+  edan__edan_localidades_danos_agricultura }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_danos_agricultura }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_danos_agricultura }o--|| shared__cultivo : "id_cultivo"
+  edan__edan_localidades_danos_infra_publica }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_danos_infra_publica }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_danos_pecuario }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_danos_pecuario }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_danos_pecuario }o--|| shared__pecuario : "id_especie"
+  edan__edan_localidades_danos_viales }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_danos_viales }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_danos_vivienda }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_danos_vivienda }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_impacto_poblacion }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_impacto_poblacion }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_impacto_poblacion }o--|| edan__grupo_etario : "id_grupo_etario"
+  edan__edan_localidades_infra_productiva }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_infra_productiva }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_necesidades_humanitarias }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_necesidades_humanitarias }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_primera_respuesta }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_primera_respuesta }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_proteccion }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_proteccion }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_proteccion }o--|| edan__grupo_vulnerable : "id_grupo_vulnerable_catalogo"
+  edan__edan_localidades_salud_establecimientos }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_salud_establecimientos }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_salud_necesidades }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_salud_necesidades }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_servicios_basicos }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_servicios_basicos }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_unidades_educativas }o--|| edan__edan_localidades : "id_edan_localidad"
+  edan__edan_localidades_unidades_educativas }o--|| edan__edan_localidades : "uuid_edan_localidad"
+  edan__edan_localidades_viviendas }o--|| edan__edan_localidades_danos_vivienda : "id_dano_vivienda"
+  edan__fotografias }o--|| edan__edan_localidades : "id_edan_localidad"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_edan.md</code></p>
+</section><section class="panel" id="panel-motor_ia" hidden>
+<h2>motor_ia <span class="muted">— 8 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  motor_ia__chunks {
+    integer id PK
+    integer documento_id FK
+  }
+  motor_ia__documentos {
+    integer id PK
+    integer tipo_id FK
+  }
+  motor_ia__grupo_documentos {
+    integer id PK
+  }
+  motor_ia__grupo_documentos_items {
+    integer grupo_id PK
+    integer documento_id PK
+  }
+  motor_ia__proveedores_llm {
+    integer id PK
+  }
+  motor_ia__tipos_documento {
+    integer id PK
+  }
+  motor_ia__uso_embeddings {
+    integer id PK
+  }
+  motor_ia__uso_llm {
+    integer id PK
+    integer proveedor_id FK
+  }
+  motor_ia__chunks }o--|| motor_ia__documentos : "documento_id"
+  motor_ia__documentos }o--|| motor_ia__tipos_documento : "tipo_id"
+  motor_ia__grupo_documentos_items }o--|| motor_ia__documentos : "documento_id"
+  motor_ia__grupo_documentos_items }o--|| motor_ia__grupo_documentos : "grupo_id"
+  motor_ia__uso_llm }o--|| motor_ia__proveedores_llm : "proveedor_id"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_motor_ia.md</code></p>
+</section><section class="panel" id="panel-public" hidden>
+<h2>public <span class="muted">— 1 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  public__spatial_ref_sys {
+    integer srid PK
+  }
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_public.md</code></p>
+</section><section class="panel" id="panel-rea" hidden>
+<h2>rea <span class="muted">— 4 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  rea__afectacion_categoria {
+    integer id_categoria PK
+  }
+  rea__estado_reporte {
+    integer id_estado PK
+  }
+  rea__reporte_afectacion {
+    integer id_reporte PK
+    integer id_categoria PK
+  }
+  rea__reporte_evento {
+    integer id_reporte PK
+    integer id_usuario FK
+    integer id_departamento FK
+    integer id_provincia FK
+    integer id_municipio FK
+    integer id_tipo_evento FK
+    integer id_estado FK
+    bigint id_edan FK
+  }
+  edan__edan {
+    bigint id_edan PK
+  }
+  edan__tipo_evento {
+    integer id_tipo_evento PK
+  }
+  shared__departamento {
+    integer id PK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  shared__provincia {
+    integer id PK
+  }
+  usuarios__usuario {
+    integer id_usuario PK
+  }
+  rea__reporte_afectacion }o--|| rea__afectacion_categoria : "id_categoria"
+  rea__reporte_afectacion }o--|| rea__reporte_evento : "id_reporte"
+  rea__reporte_evento }o--|| edan__edan : "id_edan"
+  rea__reporte_evento }o--|| edan__tipo_evento : "id_tipo_evento"
+  rea__reporte_evento }o--|| rea__estado_reporte : "id_estado"
+  rea__reporte_evento }o--|| shared__departamento : "id_departamento"
+  rea__reporte_evento }o--|| shared__municipio : "id_municipio"
+  rea__reporte_evento }o--|| shared__provincia : "id_provincia"
+  rea__reporte_evento }o--|| usuarios__usuario : "id_usuario"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_rea.md</code></p>
+</section><section class="panel" id="panel-repositorio" hidden>
+<h2>repositorio <span class="muted">— 2 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  repositorio__documentos {
+    bigint id_documento PK
+    bigint id_edan FK
+    integer id_tipo_documento FK
+    integer id_usuario_subio FK
+    integer id_municipio FK
+    integer id_departamento FK
+    integer id_provincia FK
+    integer id_evento_rida FK
+  }
+  repositorio__tipo_documento {
+    integer id_tipo_documento PK
+  }
+  edan__edan {
+    bigint id_edan PK
+  }
+  rida__evento_rida {
+    integer id_evento_rida PK
+  }
+  shared__departamento {
+    integer id PK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  shared__provincia {
+    integer id PK
+  }
+  usuarios__usuario {
+    integer id_usuario PK
+  }
+  repositorio__documentos }o--|| edan__edan : "id_edan"
+  repositorio__documentos }o--|| repositorio__tipo_documento : "id_tipo_documento"
+  repositorio__documentos }o--|| rida__evento_rida : "id_evento_rida"
+  repositorio__documentos }o--|| shared__departamento : "id_departamento"
+  repositorio__documentos }o--|| shared__municipio : "id_municipio"
+  repositorio__documentos }o--|| shared__provincia : "id_provincia"
+  repositorio__documentos }o--|| usuarios__usuario : "id_usuario_subio"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_repositorio.md</code></p>
+</section><section class="panel" id="panel-rida" hidden>
+<h2>rida <span class="muted">— 58 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  rida__almacen {
+    integer id_almacen PK
+    integer id_municipio FK
+    integer id_departamento FK
+    integer id_responsable_operativo FK
+    integer creado_por FK
+  }
+  rida__almacen_entrada {
+    bigint id_entrada PK
+    integer id_almacen FK
+    integer id_usuario_registra FK
+    integer id_usuario_verifica FK
+    integer anulado_por FK
+    integer id_usuario_modifica FK
+  }
+  rida__almacen_entrada_detalle {
+    bigint id_detalle_entrada PK
+    bigint id_entrada FK
+    integer id_articulo FK
+  }
+  rida__almacen_entrega_beneficiario_detalle {
+    bigint id_detalle_eb PK
+    bigint id_entrega_beneficiario FK
+    integer id_articulo FK
+  }
+  rida__almacen_entrega_evidencia_offline {
+    bigint id_evidencia_offline PK
+  }
+  rida__almacen_movimiento {
+    bigint id_movimiento PK
+    integer id_almacen FK
+    integer id_articulo FK
+    integer id_usuario FK
+  }
+  rida__almacen_solicitud {
+    integer id_solicitud_salida PK
+    integer id_solicitud FK
+    integer id_almacen FK
+    integer id_municipio FK
+    integer id_departamento FK
+    integer id_usuario_solicita FK
+    integer id_usuario_autoriza FK
+    integer id_usuario_modifica FK
+  }
+  rida__almacen_solicitud_detalle {
+    integer id_detalle_sol_salida PK
+    integer id_solicitud_salida FK
+    integer id_articulo FK
+  }
+  rida__almacen_stock {
+    bigint id_stock PK
+    integer id_almacen FK
+    integer id_articulo FK
+  }
+  rida__aprobacion_cadena {
+    bigint id_cadena PK
+    integer id_modalidad FK
+  }
+  rida__aprobacion_cadena_ayuda {
+    bigint id_cadena PK
+    integer id_modalidad FK
+  }
+  rida__aprobaciones_ayuda_humanitaria {
+    bigint id_aprobacion PK
+    bigint id_solicitud FK
+    integer por FK
+  }
+  rida__aprobaciones_solicitud {
+    bigint id_aprobacion PK
+    bigint id_solicitud FK
+    integer por FK
+  }
+  rida__bitacora {
+    bigint id_bitacora PK
+    integer id_solicitud FK
+    integer id_usuario FK
+  }
+  rida__cat_almacen {
+    integer id_almacen PK
+    integer id_departamento FK
+  }
+  rida__cat_articulo {
+    integer id_articulo PK
+    integer id_categoria_ayuda FK
+    character varying unidad_de_medida FK
+  }
+  rida__cat_categoria_ayuda {
+    integer id_categoria_ayuda PK
+  }
+  rida__cat_condicion_hogar {
+    integer id_condicion PK
+  }
+  rida__cat_enfermedad_cronica {
+    integer id_enfermedad PK
+  }
+  rida__cat_estado_evento {
+    integer id_estado_evento PK
+  }
+  rida__cat_estado_formulario {
+    integer id_estado_formulario PK
+  }
+  rida__cat_estado_rida {
+    integer id_estado_rida PK
+  }
+  rida__cat_etapa_solicitud {
+    integer id_etapa PK
+  }
+  rida__cat_insumo_rehabilitacion {
+    integer id_insumo PK
+    integer id_tipo_rehabilitacion FK
+  }
+  rida__cat_modalidad {
+    integer id_modalidad PK
+  }
+  rida__cat_parentesco {
+    integer id_parentesco PK
+  }
+  rida__cat_requisito {
+    integer id_requisito PK
+    integer id_modalidad FK
+    integer id_tipo_documento FK
+  }
+  rida__cat_sector {
+    integer id_sector PK
+  }
+  rida__cat_tipo_albergue {
+    integer id_cat_tipo_albergue PK
+  }
+  rida__cat_tipo_discapacidad {
+    integer id_discapacidad PK
+  }
+  rida__cat_tipo_rehabilitacion {
+    integer id_tipo_rehabilitacion PK
+    integer id_modalidad FK
+  }
+  rida__cat_unidad_medida {
+    integer id_unidad_medida PK
+  }
+  rida__cat_unidad_militar {
+    integer id_unidad PK
+  }
+  rida__comando_incidente {
+    integer id_comando PK
+    integer id_solicitud FK
+  }
+  rida__contratacion {
+    integer id_contratacion PK
+    integer id_solicitud FK
+    integer id_proforma FK
+    integer id_proveedor FK
+  }
+  rida__detalle_parametro_kit {
+    integer id_detalle_regla PK
+    integer id_regla FK
+    integer id_articulo FK
+  }
+  rida__ejecucion_calculo {
+    uuid id_calculo PK
+    integer id_solicitud FK
+  }
+  rida__ejecucion_calculo_detalle {
+    bigint id_detalle PK
+    uuid id_calculo FK
+    integer id_familia FK
+    integer id_regla FK
+    integer id_version FK
+    integer id_articulo FK
+  }
+  rida__entrega {
+    integer id_entrega PK
+    integer id_solicitud FK
+    integer id_almacen FK
+    integer id_unidad_militar FK
+    integer id_documento FK
+    integer id_usuario_crea FK
+    integer id_usuario_modifica FK
+  }
+  rida__entrega_beneficiario {
+    integer id_entrega_beneficiario PK
+    integer id_entrega FK
+    integer id_familia FK
+    integer id_articulo FK
+    integer id_usuario_crea FK
+    integer id_usuario_modifica FK
+  }
+  rida__entrega_detalle {
+    integer id_detalle PK
+    integer id_entrega FK
+    integer id_articulo FK
+  }
+  rida__evento_rida {
+    integer id_evento_rida PK
+    bigint id_edan FK
+    integer id_estado FK
+    integer id_usuario_habilito FK
+    integer id_usuario_cierro FK
+  }
+  rida__familia {
+    integer id_familia PK
+    integer id_formulario FK
+    integer id_edan_localidad FK
+    integer id_ubicacion_familia FK
+    integer id_necesidad FK
+  }
+  rida__formulario_rida {
+    integer id_formulario PK
+    integer id_edan_localidad FK
+    bigint id_edan FK
+    integer id_usuario FK
+    integer id_estado FK
+    integer id_evento_rida FK
+  }
+  rida__integrante {
+    integer id_integrante PK
+    integer id_familia FK
+    integer id_parentesco FK
+    integer id_discapacidad FK
+    integer id_enfermedad FK
+  }
+  rida__necesidad {
+    integer id_necesidad PK
+    integer id_familia FK
+    integer id_categoria_ayuda FK
+    integer id_articulo FK
+    integer id_regla_necesidad FK
+  }
+  rida__proforma {
+    integer id_proforma PK
+    integer id_solicitud FK
+    integer id_proveedor FK
+  }
+  rida__proveedor {
+    integer id_proveedor PK
+  }
+  rida__proyecto {
+    integer id_proyecto PK
+    integer id_solicitud FK
+    integer id_sector FK
+  }
+  rida__regla_calculo_kit {
+    integer id_regla PK
+  }
+  rida__regla_calculo_version {
+    bigint id_version PK
+    integer id_regla FK
+  }
+  rida__regla_necesidad {
+    integer id_regla_necesidad PK
+    integer id_categoria_ayuda FK
+    integer id_articulo FK
+  }
+  rida__requerimiento_umee {
+    integer id_requerimiento PK
+    integer id_comando FK
+    integer id_solicitud FK
+  }
+  rida__solicitud {
+    integer id_solicitud PK
+    integer id_modalidad FK
+    integer id_municipio FK
+    integer id_departamento FK
+    integer id_usuario_crea FK
+    integer id_evento_rida FK
+  }
+  rida__solicitud_articulo {
+    integer id_solicitud_articulo PK
+    integer id_solicitud FK
+    integer id_articulo FK
+    integer id_regla FK
+  }
+  rida__solicitud_documento {
+    integer id_solicitud_documento PK
+    integer id_solicitud FK
+    integer id_requisito FK
+    bigint id_documento FK
+    integer id_tipo_documento FK
+    integer id_usuario_subio FK
+  }
+  rida__solicitud_evaluacion {
+    integer id_solicitud_evaluacion PK
+    integer id_solicitud FK
+    integer id_usuario_tecnico FK
+  }
+  rida__ubicacion_familia {
+    integer id_ubicacion_familia PK
+    integer id_familia FK
+    integer id_cat_tipo_albergue FK
+  }
+  edan__edan {
+    bigint id_edan PK
+  }
+  edan__edan_localidades {
+    integer id_edan_localidad PK
+  }
+  repositorio__documentos {
+    bigint id_documento PK
+  }
+  repositorio__tipo_documento {
+    integer id_tipo_documento PK
+  }
+  shared__departamento {
+    integer id PK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  usuarios__usuario {
+    integer id_usuario PK
+  }
+  rida__almacen }o--|| shared__departamento : "id_departamento"
+  rida__almacen }o--|| shared__municipio : "id_municipio"
+  rida__almacen }o--|| usuarios__usuario : "id_responsable_operativo"
+  rida__almacen }o--|| usuarios__usuario : "creado_por"
+  rida__almacen_entrada }o--|| rida__almacen : "id_almacen"
+  rida__almacen_entrada }o--|| usuarios__usuario : "id_usuario_registra"
+  rida__almacen_entrada }o--|| usuarios__usuario : "anulado_por"
+  rida__almacen_entrada }o--|| usuarios__usuario : "id_usuario_modifica"
+  rida__almacen_entrada }o--|| usuarios__usuario : "id_usuario_verifica"
+  rida__almacen_entrada_detalle }o--|| rida__almacen_entrada : "id_entrada"
+  rida__almacen_entrada_detalle }o--|| rida__cat_articulo : "id_articulo"
+  rida__almacen_entrega_beneficiario_detalle }o--|| rida__cat_articulo : "id_articulo"
+  rida__almacen_entrega_beneficiario_detalle }o--|| rida__entrega_beneficiario : "id_entrega_beneficiario"
+  rida__almacen_movimiento }o--|| rida__almacen : "id_almacen"
+  rida__almacen_movimiento }o--|| rida__cat_articulo : "id_articulo"
+  rida__almacen_movimiento }o--|| usuarios__usuario : "id_usuario"
+  rida__almacen_solicitud }o--|| rida__almacen : "id_almacen"
+  rida__almacen_solicitud }o--|| rida__solicitud : "id_solicitud"
+  rida__almacen_solicitud }o--|| shared__departamento : "id_departamento"
+  rida__almacen_solicitud }o--|| shared__municipio : "id_municipio"
+  rida__almacen_solicitud }o--|| usuarios__usuario : "id_usuario_autoriza"
+  rida__almacen_solicitud }o--|| usuarios__usuario : "id_usuario_solicita"
+  rida__almacen_solicitud }o--|| usuarios__usuario : "id_usuario_modifica"
+  rida__almacen_solicitud_detalle }o--|| rida__almacen_solicitud : "id_solicitud_salida"
+  rida__almacen_solicitud_detalle }o--|| rida__cat_articulo : "id_articulo"
+  rida__almacen_stock }o--|| rida__almacen : "id_almacen"
+  rida__almacen_stock }o--|| rida__cat_articulo : "id_articulo"
+  rida__aprobacion_cadena }o--|| rida__cat_modalidad : "id_modalidad"
+  rida__aprobacion_cadena_ayuda }o--|| rida__cat_modalidad : "id_modalidad"
+  rida__aprobaciones_ayuda_humanitaria }o--|| rida__solicitud : "id_solicitud"
+  rida__aprobaciones_ayuda_humanitaria }o--|| usuarios__usuario : "por"
+  rida__aprobaciones_solicitud }o--|| rida__solicitud : "id_solicitud"
+  rida__aprobaciones_solicitud }o--|| usuarios__usuario : "por"
+  rida__bitacora }o--|| rida__solicitud : "id_solicitud"
+  rida__bitacora }o--|| usuarios__usuario : "id_usuario"
+  rida__cat_almacen }o--|| shared__departamento : "id_departamento"
+  rida__cat_articulo }o--|| rida__cat_categoria_ayuda : "id_categoria_ayuda"
+  rida__cat_articulo }o--|| rida__cat_unidad_medida : "unidad_de_medida"
+  rida__cat_insumo_rehabilitacion }o--|| rida__cat_tipo_rehabilitacion : "id_tipo_rehabilitacion"
+  rida__cat_requisito }o--|| repositorio__tipo_documento : "id_tipo_documento"
+  rida__cat_requisito }o--|| rida__cat_modalidad : "id_modalidad"
+  rida__cat_tipo_rehabilitacion }o--|| rida__cat_modalidad : "id_modalidad"
+  rida__comando_incidente }o--|| rida__solicitud : "id_solicitud"
+  rida__contratacion }o--|| rida__proforma : "id_proforma"
+  rida__contratacion }o--|| rida__proveedor : "id_proveedor"
+  rida__contratacion }o--|| rida__solicitud : "id_solicitud"
+  rida__detalle_parametro_kit }o--|| rida__cat_articulo : "id_articulo"
+  rida__detalle_parametro_kit }o--|| rida__regla_calculo_kit : "id_regla"
+  rida__ejecucion_calculo }o--|| rida__solicitud : "id_solicitud"
+  rida__ejecucion_calculo_detalle }o--|| rida__cat_articulo : "id_articulo"
+  rida__ejecucion_calculo_detalle }o--|| rida__ejecucion_calculo : "id_calculo"
+  rida__ejecucion_calculo_detalle }o--|| rida__familia : "id_familia"
+  rida__ejecucion_calculo_detalle }o--|| rida__regla_calculo_kit : "id_regla"
+  rida__ejecucion_calculo_detalle }o--|| rida__regla_calculo_version : "id_version"
+  rida__entrega }o--|| repositorio__documentos : "id_documento"
+  rida__entrega }o--|| rida__cat_almacen : "id_almacen"
+  rida__entrega }o--|| rida__cat_unidad_militar : "id_unidad_militar"
+  rida__entrega }o--|| rida__solicitud : "id_solicitud"
+  rida__entrega }o--|| usuarios__usuario : "id_usuario_modifica"
+  rida__entrega }o--|| usuarios__usuario : "id_usuario_crea"
+  rida__entrega_beneficiario }o--|| rida__cat_articulo : "id_articulo"
+  rida__entrega_beneficiario }o--|| rida__entrega : "id_entrega"
+  rida__entrega_beneficiario }o--|| rida__familia : "id_familia"
+  rida__entrega_beneficiario }o--|| usuarios__usuario : "id_usuario_crea"
+  rida__entrega_beneficiario }o--|| usuarios__usuario : "id_usuario_modifica"
+  rida__entrega_detalle }o--|| rida__cat_articulo : "id_articulo"
+  rida__entrega_detalle }o--|| rida__entrega : "id_entrega"
+  rida__evento_rida }o--|| edan__edan : "id_edan"
+  rida__evento_rida }o--|| rida__cat_estado_evento : "id_estado"
+  rida__evento_rida }o--|| usuarios__usuario : "id_usuario_cierro"
+  rida__evento_rida }o--|| usuarios__usuario : "id_usuario_habilito"
+  rida__familia }o--|| edan__edan_localidades : "id_edan_localidad"
+  rida__familia }o--|| rida__formulario_rida : "id_formulario"
+  rida__familia }o--|| rida__necesidad : "id_necesidad"
+  rida__familia }o--|| rida__ubicacion_familia : "id_ubicacion_familia"
+  rida__formulario_rida }o--|| edan__edan : "id_edan"
+  rida__formulario_rida }o--|| edan__edan_localidades : "id_edan_localidad"
+  rida__formulario_rida }o--|| rida__cat_estado_formulario : "id_estado"
+  rida__formulario_rida }o--|| rida__evento_rida : "id_evento_rida"
+  rida__formulario_rida }o--|| usuarios__usuario : "id_usuario"
+  rida__integrante }o--|| rida__cat_enfermedad_cronica : "id_enfermedad"
+  rida__integrante }o--|| rida__cat_parentesco : "id_parentesco"
+  rida__integrante }o--|| rida__cat_tipo_discapacidad : "id_discapacidad"
+  rida__integrante }o--|| rida__familia : "id_familia"
+  rida__necesidad }o--|| rida__cat_articulo : "id_articulo"
+  rida__necesidad }o--|| rida__cat_categoria_ayuda : "id_categoria_ayuda"
+  rida__necesidad }o--|| rida__familia : "id_familia"
+  rida__necesidad }o--|| rida__regla_necesidad : "id_regla_necesidad"
+  rida__proforma }o--|| rida__proveedor : "id_proveedor"
+  rida__proforma }o--|| rida__solicitud : "id_solicitud"
+  rida__proyecto }o--|| rida__cat_sector : "id_sector"
+  rida__proyecto }o--|| rida__solicitud : "id_solicitud"
+  rida__regla_calculo_version }o--|| rida__regla_calculo_kit : "id_regla"
+  rida__regla_necesidad }o--|| rida__cat_articulo : "id_articulo"
+  rida__regla_necesidad }o--|| rida__cat_categoria_ayuda : "id_categoria_ayuda"
+  rida__requerimiento_umee }o--|| rida__comando_incidente : "id_comando"
+  rida__requerimiento_umee }o--|| rida__solicitud : "id_solicitud"
+  rida__solicitud }o--|| rida__cat_modalidad : "id_modalidad"
+  rida__solicitud }o--|| rida__evento_rida : "id_evento_rida"
+  rida__solicitud }o--|| shared__departamento : "id_departamento"
+  rida__solicitud }o--|| shared__municipio : "id_municipio"
+  rida__solicitud }o--|| usuarios__usuario : "id_usuario_crea"
+  rida__solicitud_articulo }o--|| rida__cat_articulo : "id_articulo"
+  rida__solicitud_articulo }o--|| rida__regla_calculo_kit : "id_regla"
+  rida__solicitud_articulo }o--|| rida__solicitud : "id_solicitud"
+  rida__solicitud_documento }o--|| repositorio__documentos : "id_documento"
+  rida__solicitud_documento }o--|| repositorio__tipo_documento : "id_tipo_documento"
+  rida__solicitud_documento }o--|| rida__cat_requisito : "id_requisito"
+  rida__solicitud_documento }o--|| rida__solicitud : "id_solicitud"
+  rida__solicitud_documento }o--|| usuarios__usuario : "id_usuario_subio"
+  rida__solicitud_evaluacion }o--|| rida__solicitud : "id_solicitud"
+  rida__solicitud_evaluacion }o--|| usuarios__usuario : "id_usuario_tecnico"
+  rida__ubicacion_familia }o--|| rida__cat_tipo_albergue : "id_cat_tipo_albergue"
+  rida__ubicacion_familia }o--|| rida__familia : "id_familia"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_rida.md</code></p>
+</section><section class="panel" id="panel-shared" hidden>
+<h2>shared <span class="muted">— 7 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  shared__comunidades {
+    text codigo_ine PK
+    integer id_municipio FK
+  }
+  shared__cultivo {
+    integer id PK
+  }
+  shared__departamento {
+    integer id PK
+  }
+  shared__manzanos {
+    text codigo_ine PK
+    integer id_municipio FK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  shared__pecuario {
+    integer id PK
+  }
+  shared__provincia {
+    integer id PK
+  }
+  shared__comunidades }o--|| shared__municipio : "id_municipio"
+  shared__manzanos }o--|| shared__municipio : "id_municipio"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_shared.md</code></p>
+</section><section class="panel" id="panel-sinb" hidden>
+<h2>sinb <span class="muted">— 28 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  sinb__agregado_satelital {
+    uuid id PK
+    uuid id_escena_satelital FK
+    text codigo_comunidad FK
+  }
+  sinb__avisos {
+    uuid id PK
+    uuid id_categoria FK
+    text codigo_comunidad FK
+    integer id_municipio FK
+    integer id_usuario_subio FK
+  }
+  sinb__caracteristica {
+    uuid id PK
+    uuid id_indicador_natural FK
+  }
+  sinb__categoria_pronostico {
+    uuid id PK
+  }
+  sinb__comportamiento {
+    uuid id PK
+    uuid id_grupo FK
+    uuid id_caracteristica FK
+  }
+  sinb__escena_satelital {
+    uuid id PK
+  }
+  sinb__escenario {
+    uuid id PK
+    uuid id_categoria FK
+  }
+  sinb__escenario_estacional {
+    uuid id_pronostico_largo_item PK
+    uuid id_escenario PK
+  }
+  sinb__grupo {
+    uuid id PK
+  }
+  sinb__indicador_foto {
+    uuid id PK
+    uuid id_indicador_natural FK
+    integer id_usuario_subio FK
+  }
+  sinb__indicador_natural {
+    uuid id PK
+    uuid id_grupo FK
+  }
+  sinb__ndvi_procesamiento_log {
+    uuid id PK
+  }
+  sinb__observador_indice {
+    uuid id PK
+    integer id_usuario FK
+    uuid id_indicador_natural FK
+  }
+  sinb__pronostico_corto {
+    uuid id PK
+    uuid id_categoria FK
+    integer id_usuario_subio FK
+    integer id_municipio FK
+    character varying codigo_comunidad FK
+  }
+  sinb__pronostico_corto_observador {
+    uuid id_pronostico_corto PK
+    integer id_usuario PK
+  }
+  sinb__pronostico_diario_municipal {
+    uuid id PK
+    integer id_municipio FK
+  }
+  sinb__pronostico_hourly_punto {
+    uuid id PK
+    uuid id_variable_climatica FK
+    integer id_municipio FK
+  }
+  sinb__pronostico_largo {
+    uuid id PK
+    integer id_usuario_subio FK
+    integer id_municipio FK
+    uuid id_grupo FK
+    uuid id_grupo FK
+    uuid id_indicador_natural FK
+    uuid id_indicador_natural FK
+    uuid id_indicador_natural FK
+    uuid id_caracteristica FK
+    uuid id_caracteristica FK
+    uuid id_caracteristica FK
+    uuid id_comportamiento FK
+    uuid id_comportamiento FK
+    character varying codigo_comunidad FK
+  }
+  sinb__pronostico_largo_item {
+    uuid id PK
+    uuid id_pronostico_largo FK
+    uuid id_categoria FK
+  }
+  sinb__pronostico_largo_observador {
+    uuid id_pronostico_largo PK
+    integer id_usuario PK
+  }
+  sinb__pronostico_largo_recomendacion {
+    uuid id PK
+    uuid id_pronostico_largo FK
+  }
+  sinb__pronostico_minutely_cache {
+    uuid id PK
+    integer id_municipio FK
+  }
+  sinb__registro_borrado {
+    uuid id PK
+    integer id_usuario FK
+  }
+  sinb__serie_ndvi_comunidad {
+    uuid id PK
+    text codigo_comunidad FK
+  }
+  sinb__significado {
+    uuid id PK
+    uuid id_grupo FK
+    uuid id_comportamiento FK
+  }
+  sinb__variable_climatica {
+    uuid id PK
+  }
+  sinb__verificacion_pronostico {
+    uuid id PK
+    uuid id_pronostico_largo FK
+    uuid id_pronostico_corto FK
+    uuid id_variable_climatica FK
+    text codigo_comunidad FK
+    integer verificado_por FK
+  }
+  sinb__zona_geografica {
+    uuid id PK
+  }
+  shared__comunidades {
+    text codigo_ine PK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  usuarios__usuario {
+    integer id_usuario PK
+  }
+  sinb__agregado_satelital }o--|| shared__comunidades : "codigo_comunidad"
+  sinb__agregado_satelital }o--|| sinb__escena_satelital : "id_escena_satelital"
+  sinb__avisos }o--|| shared__comunidades : "codigo_comunidad"
+  sinb__avisos }o--|| shared__municipio : "id_municipio"
+  sinb__avisos }o--|| sinb__categoria_pronostico : "id_categoria"
+  sinb__avisos }o--|| usuarios__usuario : "id_usuario_subio"
+  sinb__caracteristica }o--|| sinb__indicador_natural : "id_indicador_natural"
+  sinb__comportamiento }o--|| sinb__caracteristica : "id_caracteristica"
+  sinb__comportamiento }o--|| sinb__grupo : "id_grupo"
+  sinb__escenario }o--|| sinb__categoria_pronostico : "id_categoria"
+  sinb__escenario_estacional }o--|| sinb__escenario : "id_escenario"
+  sinb__escenario_estacional }o--|| sinb__pronostico_largo_item : "id_pronostico_largo_item"
+  sinb__indicador_foto }o--|| sinb__indicador_natural : "id_indicador_natural"
+  sinb__indicador_foto }o--|| usuarios__usuario : "id_usuario_subio"
+  sinb__indicador_natural }o--|| sinb__grupo : "id_grupo"
+  sinb__observador_indice }o--|| sinb__indicador_natural : "id_indicador_natural"
+  sinb__observador_indice }o--|| usuarios__usuario : "id_usuario"
+  sinb__pronostico_corto }o--|| shared__comunidades : "codigo_comunidad"
+  sinb__pronostico_corto }o--|| shared__municipio : "id_municipio"
+  sinb__pronostico_corto }o--|| sinb__categoria_pronostico : "id_categoria"
+  sinb__pronostico_corto }o--|| usuarios__usuario : "id_usuario_subio"
+  sinb__pronostico_corto_observador }o--|| sinb__pronostico_corto : "id_pronostico_corto"
+  sinb__pronostico_corto_observador }o--|| usuarios__usuario : "id_usuario"
+  sinb__pronostico_diario_municipal }o--|| shared__municipio : "id_municipio"
+  sinb__pronostico_hourly_punto }o--|| shared__municipio : "id_municipio"
+  sinb__pronostico_hourly_punto }o--|| sinb__variable_climatica : "id_variable_climatica"
+  sinb__pronostico_largo }o--|| shared__comunidades : "codigo_comunidad"
+  sinb__pronostico_largo }o--|| shared__municipio : "id_municipio"
+  sinb__pronostico_largo }o--|| sinb__caracteristica : "id_caracteristica"
+  sinb__pronostico_largo }o--|| sinb__caracteristica : "id_caracteristica,id_indicador_natural"
+  sinb__pronostico_largo }o--|| sinb__comportamiento : "id_comportamiento"
+  sinb__pronostico_largo }o--|| sinb__comportamiento : "id_comportamiento,id_caracteristica"
+  sinb__pronostico_largo }o--|| sinb__grupo : "id_grupo"
+  sinb__pronostico_largo }o--|| sinb__indicador_natural : "id_indicador_natural"
+  sinb__pronostico_largo }o--|| sinb__indicador_natural : "id_indicador_natural,id_grupo"
+  sinb__pronostico_largo }o--|| usuarios__usuario : "id_usuario_subio"
+  sinb__pronostico_largo_item }o--|| sinb__categoria_pronostico : "id_categoria"
+  sinb__pronostico_largo_item }o--|| sinb__pronostico_largo : "id_pronostico_largo"
+  sinb__pronostico_largo_observador }o--|| sinb__pronostico_largo : "id_pronostico_largo"
+  sinb__pronostico_largo_observador }o--|| usuarios__usuario : "id_usuario"
+  sinb__pronostico_largo_recomendacion }o--|| sinb__pronostico_largo : "id_pronostico_largo"
+  sinb__pronostico_minutely_cache }o--|| shared__municipio : "id_municipio"
+  sinb__registro_borrado }o--|| usuarios__usuario : "id_usuario"
+  sinb__serie_ndvi_comunidad }o--|| shared__comunidades : "codigo_comunidad"
+  sinb__significado }o--|| sinb__comportamiento : "id_comportamiento"
+  sinb__significado }o--|| sinb__grupo : "id_grupo"
+  sinb__verificacion_pronostico }o--|| shared__comunidades : "codigo_comunidad"
+  sinb__verificacion_pronostico }o--|| sinb__pronostico_corto : "id_pronostico_corto"
+  sinb__verificacion_pronostico }o--|| sinb__pronostico_largo : "id_pronostico_largo"
+  sinb__verificacion_pronostico }o--|| sinb__variable_climatica : "id_variable_climatica"
+  sinb__verificacion_pronostico }o--|| usuarios__usuario : "verificado_por"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_sinb.md</code></p>
+</section><section class="panel" id="panel-usuarios" hidden>
+<h2>usuarios <span class="muted">— 7 tablas</span></h2>
+<pre class="mermaid">
+erDiagram
+  usuarios__accion {
+    integer id_accion PK
+  }
+  usuarios__aplicacion {
+    integer id_aplicacion PK
+  }
+  usuarios__auditoria {
+    bigint id_auditoria PK
+  }
+  usuarios__permiso {
+    integer id_permiso PK
+    integer id_rol FK
+    integer id_aplicacion FK
+    integer id_accion FK
+  }
+  usuarios__rol {
+    integer id_rol PK
+  }
+  usuarios__sesion {
+    integer id_sesion PK
+  }
+  usuarios__usuario {
+    integer id_usuario PK
+    integer id_departamento FK
+    integer id_departamento FK
+    integer id_departamento FK
+    integer id_provincia FK
+    integer id_provincia FK
+    integer id_provincia FK
+    integer id_municipio FK
+    integer id_municipio FK
+    integer id_municipio FK
+    integer id_rol FK
+  }
+  shared__departamento {
+    integer id PK
+  }
+  shared__municipio {
+    integer id PK
+  }
+  shared__provincia {
+    integer id PK
+  }
+  usuarios__permiso }o--|| usuarios__accion : "id_accion"
+  usuarios__permiso }o--|| usuarios__aplicacion : "id_aplicacion"
+  usuarios__permiso }o--|| usuarios__rol : "id_rol"
+  usuarios__usuario }o--|| shared__departamento : "id_departamento"
+  usuarios__usuario }o--|| shared__municipio : "id_municipio"
+  usuarios__usuario }o--|| shared__municipio : "id_provincia,id_municipio"
+  usuarios__usuario }o--|| shared__municipio : "id_departamento,id_municipio"
+  usuarios__usuario }o--|| shared__provincia : "id_departamento,id_provincia"
+  usuarios__usuario }o--|| shared__provincia : "id_provincia"
+  usuarios__usuario }o--|| usuarios__rol : "id_rol"
+</pre>
+<p class="muted">Detalle completo: <code>diccionario_usuarios.md</code></p>
+</section>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: false, er: { layoutDirection: "TB", useMaxWidth: false } });
+  const sel = document.getElementById("sel");
+  async function show(schema) {
+    document.querySelectorAll(".panel").forEach(p => p.hidden = true);
+    const panel = document.getElementById("panel-" + schema);
+    panel.hidden = false;
+    const pre = panel.querySelector("pre.mermaid");
+    if (!pre.dataset.done) {
+      const { svg } = await mermaid.render("m-" + schema, pre.textContent.trim());
+      pre.innerHTML = svg;
+      pre.dataset.done = "1";
+    }
+  }
+  sel.addEventListener("change", () => show(sel.value));
+  show(sel.value);
+</script>
+</body>
+</html>

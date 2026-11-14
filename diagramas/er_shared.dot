@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.9,
+         bgcolor="white", pad=0.3, label="Esquema shared", labelloc=t, fontsize=22];
+  node [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge [color="#78909c", arrowsize=0.7, fontname="Helvetica", fontsize=8];
+  "shared__comunidades" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white"><B>comunidades</B></FONT></TD></TR><TR><TD ALIGN="LEFT">codigo_ine : text (PK)</TD></TR><TR><TD ALIGN="LEFT">id_municipio : integer (FK)</TD></TR><TR><TD ALIGN="LEFT"><I>+10 columnas</I></TD></TR></TABLE>>];
+  "shared__cultivo" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white"><B>cultivo</B></FONT></TD></TR><TR><TD ALIGN="LEFT">id : integer (PK)</TD></TR><TR><TD ALIGN="LEFT"><I>+2 columnas</I></TD></TR></TABLE>>];
+  "shared__departamento" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white"><B>departamento</B></FONT></TD></TR><TR><TD ALIGN="LEFT">id : integer (PK)</TD></TR><TR><TD ALIGN="LEFT"><I>+2 columnas</I></TD></TR></TABLE>>];
+  "shared__manzanos" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white"><B>manzanos</B></FONT></TD></TR><TR><TD ALIGN="LEFT">codigo_ine : text (PK)</TD></TR><TR><TD ALIGN="LEFT">id_municipio : integer (FK)</TD></TR><TR><TD ALIGN="LEFT"><I>+10 columnas</I></TD></TR></TABLE>>];
+  "shared__municipio" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white"><B>municipio</B></FONT></TD></TR><TR><TD ALIGN="LEFT">id : integer (PK)</TD></TR><TR><TD ALIGN="LEFT"><I>+5 columnas</I></TD></TR></TABLE>>];
+  "shared__pecuario" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white"><B>pecuario</B></FONT></TD></TR><TR><TD ALIGN="LEFT">id : integer (PK)</TD></TR><TR><TD ALIGN="LEFT"><I>+2 columnas</I></TD></TR></TABLE>>];
+  "shared__provincia" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white"><B>provincia</B></FONT></TD></TR><TR><TD ALIGN="LEFT">id : integer (PK)</TD></TR><TR><TD ALIGN="LEFT"><I>+3 columnas</I></TD></TR></TABLE>>];
+  "shared__comunidades" -> "shared__municipio" [label="id_municipio"];
+  "shared__manzanos" -> "shared__municipio" [label="id_municipio"];
+}
