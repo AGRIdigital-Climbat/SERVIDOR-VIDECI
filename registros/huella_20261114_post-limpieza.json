@@ -1,0 +1,37 @@
+{
+  "_": "Huella del estado de la BD tomada el 2026-11-14 13:49 (después de la limpieza, ANTES del reinicio de máquina). Base para el diff de verificar_post_reinicio.sh",
+  "tomada": "2026-11-14T13:49:33-05:00",
+  "cero": {
+    "edan.edan": 0, "edan.edan_localidades": 0, "edan.fotografias": 0, "edan.dispositivo_sync": 0,
+    "rida.evento_rida": 0, "rida.solicitud": 0, "rea.reporte_evento": 0,
+    "repositorio.documentos": 0, "motor_ia.documentos": 0
+  },
+  "exacto": {
+    "usuarios.usuario": 82, "shared.municipio": 343, "shared.provincia": 113, "shared.departamento": 9,
+    "shared.manzanos": 247429, "shared.comunidades": 21175,
+    "edan.tipo_evento": 48, "edan.tipo_localidad": 11, "edan.estado_edan": 4,
+    "edan.grupo_vulnerable": 8, "edan.edan_localidades_estado": 6, "edan.grupo_etario": 4,
+    "rida.cat_requisito": 76, "rida.cat_articulo": 21, "rida.almacen": 4,
+    "usuarios.rol": 15, "usuarios.permiso": 123, "usuarios.aplicacion": 6, "usuarios.accion": 4,
+    "sinb.pronostico_largo_observador": 227, "sinb.pronostico_corto_observador": 7,
+    "sinb.pronostico_largo": 227, "sinb.indicador_foto": 31,
+    "sinb.agregado_satelital": 1644096, "sinb.serie_ndvi_comunidad": 56953,
+    "sinb.caracteristica": 161, "sinb.significado": 236,
+    "rea.afectacion_categoria": 8, "rea.estado_reporte": 5,
+    "repositorio.tipo_documento": 31, "motor_ia.tipos_documento": 19
+  },
+  "md5": {
+    "usuarios.usuario": "2a5c53806b84dd30ac0b31df96a54b15",
+    "shared.municipio": "e88529b2ecb2e92435aec8d3a892393a"
+  },
+  "estructura": {
+    "indice_hnsw": "idx_chunks_embedding",
+    "extensiones": "pg_trgm 1.6, postgis 3.4.2, vector 0.6.0",
+    "secuencia_edan_localidades": 1,
+    "usuarios_por_rol": {"13": 77, "2": 4, "1": 1}
+  },
+  "observacionales": {
+    "usuarios.sesion": 2, "usuarios.auditoria": 2,
+    "nota": "crecen con cada login; no se comparan con igualdad estricta"
+  }
+}

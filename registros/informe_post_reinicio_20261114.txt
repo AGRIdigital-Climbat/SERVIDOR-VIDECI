@@ -1,0 +1,87 @@
+==================================================================
+  VERIFICACIÓN POST-REINICIO  (huella: huella_20261114_post-limpieza.json)
+==================================================================
+
+-- BD accesible --
+  [OK  ] PostgreSQL responde
+         iniciado: 2026-11-14 15:09:27.499806-04
+
+-- 1. lo que quedó vaciado debe SEGUIR vacío --
+  [OK  ] edan.dispositivo_sync                  esperado=0  obtenido=0
+  [OK  ] edan.edan                              esperado=0  obtenido=0
+  [OK  ] edan.edan_localidades                  esperado=0  obtenido=0
+  [OK  ] edan.fotografias                       esperado=0  obtenido=0
+  [OK  ] motor_ia.documentos                    esperado=0  obtenido=0
+  [OK  ] rea.reporte_evento                     esperado=0  obtenido=0
+  [OK  ] repositorio.documentos                 esperado=0  obtenido=0
+  [OK  ] rida.evento_rida                       esperado=0  obtenido=0
+  [OK  ] rida.solicitud                         esperado=0  obtenido=0
+
+-- 2. catálogos, geografía y SINB no se mueven --
+  [OK  ] edan.edan_localidades_estado           esperado=6  obtenido=6
+  [OK  ] edan.estado_edan                       esperado=4  obtenido=4
+  [OK  ] edan.grupo_etario                      esperado=4  obtenido=4
+  [OK  ] edan.grupo_vulnerable                  esperado=8  obtenido=8
+  [OK  ] edan.tipo_evento                       esperado=48  obtenido=48
+  [OK  ] edan.tipo_localidad                    esperado=11  obtenido=11
+  [OK  ] motor_ia.tipos_documento               esperado=19  obtenido=19
+  [OK  ] rea.afectacion_categoria               esperado=8  obtenido=8
+  [OK  ] rea.estado_reporte                     esperado=5  obtenido=5
+  [OK  ] repositorio.tipo_documento             esperado=31  obtenido=31
+  [OK  ] rida.almacen                           esperado=4  obtenido=4
+  [OK  ] rida.cat_articulo                      esperado=21  obtenido=21
+  [OK  ] rida.cat_requisito                     esperado=76  obtenido=76
+  [OK  ] shared.comunidades                     esperado=21175  obtenido=21175
+  [OK  ] shared.departamento                    esperado=9  obtenido=9
+  [OK  ] shared.manzanos                        esperado=247429  obtenido=247429
+  [OK  ] shared.municipio                       esperado=343  obtenido=343
+  [OK  ] shared.provincia                       esperado=113  obtenido=113
+  [OK  ] sinb.agregado_satelital                esperado=1644096  obtenido=1644096
+  [OK  ] sinb.caracteristica                    esperado=161  obtenido=161
+  [OK  ] sinb.indicador_foto                    esperado=31  obtenido=31
+  [OK  ] sinb.pronostico_corto_observador       esperado=7  obtenido=7
+  [OK  ] sinb.pronostico_largo                  esperado=227  obtenido=227
+  [OK  ] sinb.pronostico_largo_observador       esperado=227  obtenido=227
+  [OK  ] sinb.serie_ndvi_comunidad              esperado=56953  obtenido=56953
+  [OK  ] sinb.significado                       esperado=236  obtenido=236
+  [OK  ] usuarios.accion                        esperado=4  obtenido=4
+  [OK  ] usuarios.aplicacion                    esperado=6  obtenido=6
+  [OK  ] usuarios.permiso                       esperado=123  obtenido=123
+  [OK  ] usuarios.rol                           esperado=15  obtenido=15
+  [OK  ] usuarios.usuario                       esperado=82  obtenido=82
+
+-- 3. huellas de contenido (detectan cambios invisibles al conteo) --
+  [OK  ] md5 lista de usuarios                  esperado=2a5c53806b84dd30ac0b31df96a54b15  obtenido=2a5c53806b84dd30ac0b31df96a54b15
+  [OK  ] md5 municipios                         esperado=e88529b2ecb2e92435aec8d3a892393a  obtenido=e88529b2ecb2e92435aec8d3a892393a
+
+-- 4. estructura --
+  [OK  ] índice HNSW motor_ia                   esperado=1  obtenido=1
+  [OK  ] extensiones                            esperado=pg_trgm 1.6, postgis 3.4.2, vector 0.6.0  obtenido=pg_trgm 1.6, postgis 3.4.2, vector 0.6.0
+  [OK  ] secuencia edan_localidades             esperado=1  obtenido=1  (sube si alguien creó registros después del reinicio)
+  [OK  ] usuarios por rol                       esperado={'13': 77, '2': 4, '1': 1}  obtenido={'1': 1, '2': 4, '13': 77}
+
+-- 5. servicios --
+  [OK  ] programas Supervisor RUNNING           esperado=3  obtenido=3
+  [OK  ] proxy /health                          esperado=200  obtenido=200
+  [OK  ] proxy /docs                            esperado=200  obtenido=200
+  [OK  ] proxy /diagramas/                      esperado=200  obtenido=200
+  [OK  ] embeddings /health                     esperado=ok  obtenido=ok
+
+-- 6. capas de almacenamiento --
+  [OK  ] L1 volumen pgdata      presente: /var/lib/postgresql/16/main/PG_VERSION
+  [OK  ] L2 volumen /proyectos  presente: /proyectos/despliegue_sinagersat/sizing.conf
+  [OK  ] L4 config Supervisor   presente: /etc/supervisor/conf.d/sinagersat.conf
+  [OK  ] L4 entrypoint          presente: /usr/local/bin/startup.sh
+  [OK  ] L5 marcador /tmp       presente: /tmp/MARCADOR_L5_PERSISTENCIA-SINAGERSAT.txt
+  [OK  ] modelo ONNX            presente: /proyectos/despliegue_sinagersat/datos/modelos/fastembed_cache/models--Qdrant--paraphrase-multilingual-MiniLM-L12-v2-onnx-Q
+
+-- 7. cómo volvió PostgreSQL --
+   2026-11-13 21:39:25.196 UTC [41] LOG:  database system was interrupted; last known up at 2026-11-13 20:41:28 U
+   2026-11-14 17:49:27.631 UTC [34] LOG:  database system was interrupted; last known up at 2026-11-14 17:46:13 U
+   2026-11-14 19:09:27.573 UTC [34] LOG:  database system was interrupted; last known up at 2026-11-14 18:49:31 U
+  [AVISO] recuperación tras caída (no hubo apagado limpio de PostgreSQL)
+
+==================================================================
+  RESULTADO: 57/57 comprobaciones correctas
+  ✔ EL ESTADO SE CONSERVÓ ÍNTEGRO
+==================================================================
