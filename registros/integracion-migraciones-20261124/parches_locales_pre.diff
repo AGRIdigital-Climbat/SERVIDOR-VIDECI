@@ -1,0 +1,77 @@
+diff --git a/api/main.py b/api/main.py
+index 752e64f..cb0f33c 100644
+--- a/api/main.py
++++ b/api/main.py
+@@ -112,7 +112,7 @@ app = FastAPI(
+     version="1.4.0",
+     docs_url=None,
+     redoc_url=None,
+-    generate_unique_id=lambda route: f"{next(iter(route.methods))}-{route.path}",
++    generate_unique_id_function=lambda route: f"{next(iter(route.methods))}-{route.path}",
+ )
+ 
+ app.add_middleware(
+diff --git a/services/motoria_embeddings/main.py b/services/motoria_embeddings/main.py
+index 12a4397..a2c7f5c 100644
+--- a/services/motoria_embeddings/main.py
++++ b/services/motoria_embeddings/main.py
+@@ -1,5 +1,12 @@
+ import os
+-
++import time
++
++# CPU por proceso de embeddings. En producción lo fija sizing.conf vía
++# EMBEDDINGS_TORCH_THREADS; se aplica ANTES de importar onnxruntime.
++try:
++    _THREADS = max(1, int(os.getenv("EMBEDDINGS_TORCH_THREADS", "1") or 1))
++except (TypeError, ValueError):
++    _THREADS = 1
+ for _var in (
+     "OMP_NUM_THREADS",
+     "OPENBLAS_NUM_THREADS",
+@@ -7,7 +14,7 @@ for _var in (
+     "NUMEXPR_NUM_THREADS",
+     "VECLIB_MAXIMUM_THREADS",
+ ):
+-    os.environ.setdefault(_var, "1")
++    os.environ.setdefault(_var, str(_THREADS))
+ 
+ from typing import List, Optional, Union
+ 
+@@ -31,6 +38,13 @@ SERVICE_TOKEN = (
+ ).strip()
+ MAX_BATCH = max(1, int(os.getenv("EMBEDDINGS_LOCAL_MAX_BATCH", "128") or 128))
+ 
++# Caché del modelo ONNX. Sin FASTEMBED_CACHE_PATH, fastembed usa /tmp,
++# que se pierde al recrear el contenedor (=> re-descarga de ~241 MB).
++# Si existe el caché persistente del despliegue, se usa por defecto.
++_DEFAULT_CACHE = "/proyectos/despliegue_sinagersat/datos/modelos/fastembed_cache"
++if not os.getenv("FASTEMBED_CACHE_PATH") and os.path.isdir(_DEFAULT_CACHE):
++    os.environ["FASTEMBED_CACHE_PATH"] = _DEFAULT_CACHE
++
+ _model = None
+ 
+ app = FastAPI(title="MotorIA Embeddings Local", version="1.0.0")
+@@ -64,6 +78,22 @@ def cargar_modelo():
+         _model = TextEmbedding(model_name=MODEL_NAME)
+         print("Modelo de embeddings local cargado.", flush=True)
+ 
++        # Calentamiento: la primera inferencia de ONNX cuesta 2-4 s (compile/
++        # asignación de arenas). Se hace aquí para que el primer cliente real
++        # no pague ese coste.
++        try:
++            t0 = time.perf_counter()
++            vector = list(_model.embed(["calentamiento de arranque"]))
++            dims = len(vector[0]) if vector else 0
++            aviso = "" if dims == DIMENSION else f" (¡esperadas {DIMENSION}D!)"
++            print(
++                f"Calentamiento completo en {time.perf_counter() - t0:.2f}s: "
++                f"{dims}D{aviso}",
++                flush=True,
++            )
++        except Exception as exc:  # no impide arrancar el servicio
++            print(f"[warn] Calentamiento de embeddings falló: {exc}", flush=True)
++
+ 
+ @app.get("/health")
+ def health():

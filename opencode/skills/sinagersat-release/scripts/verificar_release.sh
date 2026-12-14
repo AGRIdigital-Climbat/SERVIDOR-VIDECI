@@ -53,9 +53,9 @@ c=$(HTTP "$PROXY/api/v1/shared/censo/poblacion/nacional")
 chk censo_poblacion json "11365333" "$(valor data.poblacion)"
 
 # --- BD ---
-chk tablas sql "142" "$(SQL "SELECT count(*) FROM information_schema.tables WHERE table_schema IN ('edan','motor_ia','rea','repositorio','rida','shared','sinb','usuarios') AND table_type='BASE TABLE'")"
+chk tablas sql "143" "$(SQL "SELECT count(*) FROM information_schema.tables WHERE table_schema IN ('edan','motor_ia','rea','repositorio','rida','shared','sinb','usuarios') AND table_type='BASE TABLE'")"
 chk municipios sql "343" "$(SQL "SELECT count(*) FROM shared.municipio")"
-chk fk sql "253" "$(SQL "SELECT count(*) FROM pg_constraint WHERE contype='f'")"
+chk fk sql "256" "$(SQL "SELECT count(*) FROM pg_constraint WHERE contype='f'")"
 chk extensiones sql "postgis,vector" "$(SQL "SELECT string_agg(extname,',' ORDER BY extname) FROM pg_extension WHERE extname IN ('postgis','vector')")"
 
 # --- embeddings (384D, en caliente) ---

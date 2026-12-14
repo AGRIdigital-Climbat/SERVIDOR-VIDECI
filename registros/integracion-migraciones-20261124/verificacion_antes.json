@@ -1,0 +1,15 @@
+{"ts":"2026-11-24T11:49:33-05:00","openapi_sha256_16":"a340b3ffecb8fd9a","rutas_operaciones":"464 728","checks":{
+"health":{"tipo":"http","esperado":"200","obtenido":"200","estado":"OK"},
+"docs":{"tipo":"http","esperado":"200","obtenido":"200","estado":"OK"},
+"diagramas":{"tipo":"http","esperado":"200","obtenido":"200","estado":"OK"},
+"deptos":{"tipo":"http","esperado":"200","obtenido":"200","estado":"OK"},
+"deptos_n":{"tipo":"json","esperado":"9","obtenido":"9","estado":"OK"},
+"censo_poblacion":{"tipo":"json","esperado":"11365333","obtenido":"11365333","estado":"OK"},
+"tablas":{"tipo":"sql","esperado":"142","obtenido":"142","estado":"OK"},
+"municipios":{"tipo":"sql","esperado":"343","obtenido":"343","estado":"OK"},
+"fk":{"tipo":"sql","esperado":"253","obtenido":"253","estado":"OK"},
+"extensiones":{"tipo":"sql","esperado":"postgis,vector","obtenido":"postgis,vector","estado":"OK"},
+"embeddings_d":{"tipo":"json","esperado":"384","obtenido":"384","estado":"OK"},
+"supervisor":{"tipo":"texto","esperado":"3","obtenido":"3","estado":"OK"},
+"oom_kill":{"tipo":"texto","esperado":"0","obtenido":"0","estado":"OK"}
+}}
