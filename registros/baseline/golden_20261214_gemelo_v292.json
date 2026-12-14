@@ -36,12 +36,6 @@
       "obtenido": "9",
       "estado": "OK"
     },
-    "censo_poblacion": {
-      "tipo": "sql",
-      "esperado": "N/A",
-      "obtenido": "N/A",
-      "estado": "WARN"
-    },
     "tablas_total": {
       "tipo": "sql",
       "esperado": "183",
@@ -88,6 +82,12 @@
       "tipo": "texto",
       "esperado": "0",
       "obtenido": "0",
+      "estado": "OK"
+    },
+    "censo_hogares_total": {
+      "tipo": "sql",
+      "esperado": "3623711",
+      "obtenido": "3623711",
       "estado": "OK"
     }
   }

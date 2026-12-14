@@ -42,13 +42,14 @@ stdout_logfile_backups=5
 redirect_stderr=true
 
 [program:sinagersat-proxy]
-; run_proxy.sh: genera la config nginx desde la plantilla del despliegue,
-; espera a que la API responda y levanta nginx en foreground.
+; DESACTIVADO: la API se expone directa en :8080 (sin nginx/proxy).
+; Para reactivar el proxy, poner autostart/autorestart=true, devolver
+; SINAGERSAT_API_PORT a 8000 en sizing.conf y agregar sinagersat-proxy al grupo.
 command=/bin/bash __BASE__/scripts/run_proxy.sh
 directory=__BASE__
 priority=300
-autostart=true
-autorestart=true
+autostart=false
+autorestart=false
 startsecs=5
 startretries=5
 stopasgroup=true
@@ -61,4 +62,4 @@ stdout_logfile_backups=5
 redirect_stderr=true
 
 [group:sinagersat]
-programs=sinagersat-api,motoria-embeddings,sinagersat-proxy
+programs=sinagersat-api,motoria-embeddings
